@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros Disponíveis</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🚗 Carros Disponíveis</h1>
+
+        <a href="/gerenciar" class="btn">
+            Gerenciar Carros
+        </a>
+
+        <table>
+
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Ano</th>
+                <th>Quantidade</th>
+                <th>Status</th>
+            </tr>
+
+            <% carros.forEach(carro => { %>
+
+                <tr>
+
+                    <td><%= carro.marca %></td>
+
+                    <td><%= carro.modelo %></td>
+
+                    <td><%= carro.ano %></td>
+
+                    <td><%= carro.quantidade %></td>
+
+                    <td>
+
+                        <% if(carro.quantidade > 0){ %>
+
+                            <span class="disponivel">
+                                Disponível
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="esgotado">
+                                Esgotado
+                            </span>
+
+                        <% } %>
+
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

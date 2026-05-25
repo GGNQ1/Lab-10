@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Carros</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🚗 Gerenciar Carros</h1>
+
+        <form action="/adicionar" method="POST">
+
+            <input type="text" name="marca" placeholder="Marca" required>
+
+            <input type="text" name="modelo" placeholder="Modelo" required>
+
+            <input type="number" name="ano" placeholder="Ano" required>
+
+            <input type="number" name="quantidade" placeholder="Quantidade" required>
+
+            <button type="submit">
+                Adicionar
+            </button>
+
+        </form>
+
+        <table>
+
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Ano</th>
+                <th>Quantidade</th>
+                <th>Ações</th>
+            </tr>
+
+            <% carros.forEach(carro => { %>
+
+                <tr>
+
+                    <form action="/editar/<%= carro._id %>" method="POST">
+
+                        <td>
+                            <input type="text" name="marca" value="<%= carro.marca %>">
+                        </td>
+
+                        <td>
+                            <input type="text" name="modelo" value="<%= carro.modelo %>">
+                        </td>
+
+                        <td>
+                            <input type="number" name="ano" value="<%= carro.ano %>">
+                        </td>
+
+                        <td>
+                            <input type="number" name="quantidade" value="<%= carro.quantidade %>">
+                        </td>
+
+                        <td>
+
+                            <button type="submit">
+                                Atualizar
+                            </button>
+
+                            <a href="/deletar/<%= carro._id %>" class="btn">
+                                Deletar
+                            </a>
+
+                            <a href="/vender/<%= carro._id %>" class="btn">
+                                Vender
+                            </a>
+
+                        </td>
+
+                    </form>
+
+                </tr>
+
+            <% }) %>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
